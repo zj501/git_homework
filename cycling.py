@@ -9,6 +9,10 @@ def trip_distance(speed_kmh, minutes):
     return speed_kmh * (minutes / 60)
 
 
+def trip_minutes(distance_km, speed_kmh):
+    return distance_km / speed_kmh * 60
+
+
 def main():
     parser = argparse.ArgumentParser(description="Cycling calculator")
     commands = parser.add_subparsers(dest="mode", required=True)
@@ -18,11 +22,17 @@ def main():
     distance = commands.add_parser("distance")
     distance.add_argument("speed_kmh", type=float)
     distance.add_argument("minutes", type=float)
+    duration = commands.add_parser("time")
+    duration.add_argument("distance_km", type=float)
+    duration.add_argument("speed_kmh", type=float)
     args = parser.parse_args()
     if args.mode == "speed":
         print(f"Average speed: {average_speed(args.distance_km, args.minutes):.2f} km/h")
-    else:
+    elif args.mode == "distance":
         print(f"Trip distance: {trip_distance(args.speed_kmh, args.minutes):.2f} km")
+    else:
+        minutes = trip_minutes(args.distance_km, args.speed_kmh)
+        print(f"Estimated time: {minutes:.2f} min")
 
 
 if __name__ == "__main__":
