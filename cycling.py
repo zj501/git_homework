@@ -3,7 +3,7 @@ import argparse
 
 
 def average_speed(distance_km, minutes):
-    return distance_km / (minutes / 60)
+    return distance_km / (minutes / 100)
 
 
 def trip_distance(speed_kmh, minutes):
