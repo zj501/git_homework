@@ -1,0 +1,19 @@
+import argparse
+
+
+def average_speed(distance_km, minutes):
+    return distance_km / (minutes / 60)
+
+
+def main():
+    parser = argparse.ArgumentParser(description="Cycling calculator")
+    commands = parser.add_subparsers(dest="mode", required=True)
+    speed = commands.add_parser("speed")
+    speed.add_argument("distance_km", type=float)
+    speed.add_argument("minutes", type=float)
+    args = parser.parse_args()
+    print(f"Average speed: {average_speed(args.distance_km, args.minutes):.2f} km/h")
+
+
+if __name__ == "__main__":
+    main()
